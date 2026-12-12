@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The same enrolment as samples/enrolment.json, written as XML. -->
+<Enrolment xmlns="urn:lumen-university:enrolments:v1" enrolmentId="ENR-000123">
+	<StudentId>S123456</StudentId>
+	<FirstName>Lotte</FirstName>
+	<LastName>Peeters</LastName>
+	<Email>lotte.peeters@students.lumen.example</Email>
+	<CourseCode>INF101</CourseCode>
+	<Campus>BRU</Campus>
+	<StartDate>2027-02-08</StartDate>
+	<TuitionFee currency="EUR">950.00</TuitionFee>
+	<Term>2027-S1</Term>
+	<Services>
+		<Service>lms</Service>
+		<Service>timetable</Service>
+		<Service>library</Service>
+	</Services>
+</Enrolment>

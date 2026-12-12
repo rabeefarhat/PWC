@@ -1,0 +1,13 @@
+{
+  "enrolmentId": "ENR-000123",
+  "studentId": "S123456",
+  "firstName": "Lotte",
+  "lastName": "Peeters",
+  "email": "lotte.peeters@students.lumen.example",
+  "courseCode": "INF101",
+  "campus": "BRU",
+  "startDate": "2027-02-08",
+  "tuitionFee": 950.00,
+  "term": "2027-S1",
+  "services": [ "lms", "timetable", "library" ]
+}
