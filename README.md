@@ -18,7 +18,8 @@ Lumen University (fictional; Belgium; 20,000 students on campuses in Brussels, A
 | Step | What PWC can do | State |
 |---|---|---|
 | A01 | Repository, architecture sketch, glossary, sample enrolment, Azure guard rails | ✅ |
-| A02 | First Azure Functions: `Ping` and `ValidateEnrolment` | next |
+| A02 | First Azure Functions: `Ping` and `ValidateEnrolment`, run and debugged locally, called from `http/pwc.http` | ✅ |
+| A03 | DI, configuration, logging, unit tests, deployed to Azure | next |
 
 The architecture is described in [`docs/architecture.md`](docs/architecture.md); the vocabulary in [`docs/glossary.md`](docs/glossary.md).
 
@@ -40,6 +41,9 @@ docs/        architecture, glossary, decisions, runbook
 - **Every change goes through a pull request**, and each lesson's merge commit is tagged (`A01`, `A02`, …).
 - **No real personal data.** The samples use invented people on `.example` domains, and logs will never contain full names or emails.
 
+
 ## Running it
 
-Nothing to run yet: A02 adds the first Azure Function.
+1. Open `PWC.slnx` in Visual Studio 2026 and press **F5** (Visual Studio starts Azurite automatically).
+2. Open `http/pwc.http` and click **Send request** above any request.
+3. Copy `src/PWC.Functions/local.settings.example.json` to `local.settings.json` if it's missing; that file is git-ignored on purpose.

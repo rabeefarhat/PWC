@@ -77,3 +77,51 @@
 - **Tag** — a permanent name on one commit; lightweight = name only.
 - **.gitignore** — paths Git must never track.
 - **Solution (.slnx) / project (.csproj)** — the binder that groups projects / one buildable thing.
+
+
+## A02 — Just enough C#, and the first Azure Function
+
+### Azure Functions
+- **Azure Function** — one method that the Functions runtime runs when its trigger fires.
+- **Trigger** — what starts a Function: an HTTP request, a timer, a queue message.
+- **Binding** — a declared connection for data in or out of a Function; the trigger is the input binding.
+- **Functions host** — the Azure program that listens for triggers and calls my code.
+- **Isolated worker model** — my code runs in its own .NET process, separate from the host; I choose the .NET version.
+- **In-process model** — the retired model where code ran inside the host's process; support ended 10 Nov 2026.
+- **Process** — one running program with its own memory.
+- **Program.cs** — start-up code that builds and runs the worker.
+- **host.json** — runtime settings, the same locally and in Azure.
+- **local.settings.json** — settings for my laptop only; never committed. `local.settings.example.json` is the committed template.
+- **Azurite** — local emulator of Azure Storage; `UseDevelopmentStorage=true` points `AzureWebJobsStorage` at it.
+- **Authorization level** — Anonymous, Function (needs a function key) or Admin. Not enforced locally: a local 200 proves nothing about security.
+- **Function key** — a shared secret sent as `?code=` or `x-functions-key`; it keeps strangers out but says nothing about who is calling.
+- **Route** — the URL path a Function listens on, after `/api/`.
+- **ASP.NET Core integration** — HTTP Functions take an `HttpRequest` and return an `IActionResult`.
+- **Deserialize** — turn JSON text into a C# object.
+- **415 Unsupported Media Type** — "I don't accept that format", e.g. a body not declared as JSON.
+- **Cold start** — the first call after idle is slower while an instance starts.
+- **.http file** — saved HTTP requests in Visual Studio; `@var`, `{{var}}`, `###`, a blank line before the body.
+- **Breakpoint / F5 / F9 / F10 / F11 / Locals** — pause here / run with debugger / set breakpoint / step over / step into / see variable values.
+
+### C#
+- **namespace / using** — a family name for types / "I'll use that family without its full name".
+- **Implicit usings** — common namespaces switched on for every file by the project.
+- **class / sealed / static** — a container for code and data / can't be inherited / belongs to the class, not an object.
+- **Method / parameter / return type / void** — named block of code / its input / what it gives back / gives nothing back.
+- **string, int, bool, decimal, DateOnly, DateTimeOffset** — text, whole number, true/false, exact number (money), calendar date, moment with UTC offset.
+- **var** — the compiler infers the type; still one fixed type.
+- **null / `?`** — no value / "this may be null".
+- **const / readonly** — fixed at compile time / can't be reassigned after creation.
+- **record** — a data type: one-line declaration, equal by value, immutable.
+- **if / else, `!`, `||`, `&&`** — decisions, not, or, and.
+- **List<T> / HashSet<T>** — ordered list / set without duplicates (`Add` returns false for a duplicate).
+- **foreach** — do something for each item.
+- **String interpolation `$"…"` / verbatim string `@"…"`** — values inside text / backslashes kept literally.
+- **Collection expression `[]`** — create a list or set inline.
+- **`=>` expression-bodied member** — a one-line method.
+- **Exception / try / catch** — "this couldn't complete" / run this / handle that specific failure.
+- **Thread** — a worker that runs code; a server has a limited pool.
+- **async / await / Task<T>** — the method waits on I/O without holding the thread / "a T, later".
+- **Attribute** — a `[label]` other code reads, e.g. `[Function]`, `[HttpTrigger]`.
+- **Regular expression** — a text pattern; use `[0-9]` and `\z` for IDs.
+- **Object initializer / target-typed new** — `new X { Prop = … }` / `new(…)` when the type is already known.

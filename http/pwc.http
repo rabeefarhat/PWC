@@ -1,0 +1,125 @@
+# PWC — the living request file. One section per lesson.
+# Start PWC.Functions with F5, then click "Send request" above any request.
+# No secrets in this file, ever: from A03, keys live in http-client.env.json.user (git-ignored).
+
+@funcHost = http://localhost:7141
+
+### A02 — First Functions
+# ✅ Ping → 200
+GET {{funcHost}}/api/ping
+
+### ✅ Valid enrolment → 200 (valid until 2027-02-08; move startDate forward after that)
+POST {{funcHost}}/api/enrolments/validate
+Content-Type: application/json
+
+{
+  "enrolmentId": "ENR-000123",
+  "studentId": "S123456",
+  "firstName": "Lotte",
+  "lastName": "Peeters",
+  "email": "lotte.peeters@students.lumen.example",
+  "courseCode": "INF101",
+  "campus": "BRU",
+  "startDate": "2027-02-08",
+  "tuitionFee": 950.00,
+  "term": "2027-S1",
+  "services": [ "lms", "timetable", "library" ]
+}
+
+### ✅ Boundary: tuitionFee exactly 5000 → 200
+POST {{funcHost}}/api/enrolments/validate
+Content-Type: application/json
+
+{
+  "enrolmentId": "ENR-000124", "studentId": "S123456", "firstName": "Lotte", "lastName": "Peeters",
+  "email": "lotte.peeters@students.lumen.example", "courseCode": "INF101", "campus": "BRU",
+  "startDate": "2027-02-08", "tuitionFee": 5000, "term": "2027-S1", "services": [ "lms" ]
+}
+
+### ❌ Bad studentId → 400 naming studentId
+POST {{funcHost}}/api/enrolments/validate
+Content-Type: application/json
+
+{
+  "enrolmentId": "ENR-000125", "studentId": "123", "firstName": "Lotte", "lastName": "Peeters",
+  "email": "lotte.peeters@students.lumen.example", "courseCode": "INF101", "campus": "BRU",
+  "startDate": "2027-02-08", "tuitionFee": 950.00, "term": "2027-S1", "services": [ "lms" ]
+}
+
+### ❌ Start date in the past → 400
+POST {{funcHost}}/api/enrolments/validate
+Content-Type: application/json
+
+{
+  "enrolmentId": "ENR-000126", "studentId": "S123456", "firstName": "Lotte", "lastName": "Peeters",
+  "email": "lotte.peeters@students.lumen.example", "courseCode": "INF101", "campus": "BRU",
+  "startDate": "2026-01-15", "tuitionFee": 950.00, "term": "2027-S1", "services": [ "lms" ]
+}
+
+### ❌ Start date more than 180 days ahead → 400
+POST {{funcHost}}/api/enrolments/validate
+Content-Type: application/json
+
+{
+  "enrolmentId": "ENR-000127", "studentId": "S123456", "firstName": "Lotte", "lastName": "Peeters",
+  "email": "lotte.peeters@students.lumen.example", "courseCode": "INF101", "campus": "BRU",
+  "startDate": "2027-12-01", "tuitionFee": 950.00, "term": "2027-S1", "services": [ "lms" ]
+}
+
+### ❌ Negative fee → 400
+POST {{funcHost}}/api/enrolments/validate
+Content-Type: application/json
+
+{
+  "enrolmentId": "ENR-000128", "studentId": "S123456", "firstName": "Lotte", "lastName": "Peeters",
+  "email": "lotte.peeters@students.lumen.example", "courseCode": "INF101", "campus": "BRU",
+  "startDate": "2027-02-08", "tuitionFee": -5, "term": "2027-S1", "services": [ "lms" ]
+}
+
+### ❌ Unknown service "parking" → 400
+POST {{funcHost}}/api/enrolments/validate
+Content-Type: application/json
+
+{
+  "enrolmentId": "ENR-000129", "studentId": "S123456", "firstName": "Lotte", "lastName": "Peeters",
+  "email": "lotte.peeters@students.lumen.example", "courseCode": "INF101", "campus": "BRU",
+  "startDate": "2027-02-08", "tuitionFee": 950.00, "term": "2027-S1", "services": [ "lms", "parking" ]
+}
+
+### ❌ Duplicate service → 400
+POST {{funcHost}}/api/enrolments/validate
+Content-Type: application/json
+
+{
+  "enrolmentId": "ENR-000130", "studentId": "S123456", "firstName": "Lotte", "lastName": "Peeters",
+  "email": "lotte.peeters@students.lumen.example", "courseCode": "INF101", "campus": "BRU",
+  "startDate": "2027-02-08", "tuitionFee": 950.00, "term": "2027-S1", "services": [ "lms", "lms" ]
+}
+
+### ❌ Empty object → 400 listing all 11 missing fields
+POST {{funcHost}}/api/enrolments/validate
+Content-Type: application/json
+
+{}
+
+### ❌ Malformed JSON (cut off) → 400, not 500
+POST {{funcHost}}/api/enrolments/validate
+Content-Type: application/json
+
+{ "enrolmentId": "ENR-000131", "studentId":
+
+### ❌ Date not in ISO 8601 → 400 (problem at $.startDate)
+POST {{funcHost}}/api/enrolments/validate
+Content-Type: application/json
+
+{
+  "enrolmentId": "ENR-000132", "studentId": "S123456", "firstName": "Lotte", "lastName": "Peeters",
+  "email": "lotte.peeters@students.lumen.example", "courseCode": "INF101", "campus": "BRU",
+  "startDate": "08/02/2027", "tuitionFee": 950.00, "term": "2027-S1", "services": [ "lms" ]
+}
+
+### ❌ Not declared as JSON → 415
+POST {{funcHost}}/api/enrolments/validate
+Content-Type: text/plain
+
+hello
